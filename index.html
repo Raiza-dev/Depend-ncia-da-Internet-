@@ -1,0 +1,96 @@
+<!-- Versão mais completa da plataforma Saúde Digital -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Saúde Digital</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<img src="logo.svg" class="logo">
+<h1>Saúde Digital</h1>
+<p>Bem‑estar e tecnologia caminhando juntos</p>
+</header>
+<div id="userBar" style="display:none; text-align:right; padding:10px; font-size:14px;">
+ 👋 <span id="userNameDisplay"></span> — <button onclick="logoutUser()">Sair</button>
+</div>
+<nav>
+<button onclick="showPage('home')">🏠 Home</button>
+<button onclick="showPage('eventos')">📅 Eventos</button>
+<button onclick="showPage('avaliacao')">🧠 Bem‑estar Digital</button>
+<button onclick="showPage('comunidade')">💬 Comunidade</button>
+<button onclick="showPage('sobre')">ℹ️ Sobre</button>
+</nav>
+
+<!-- LOGIN -->
+<section id="login" class="page active" style="text-align:center; padding:40px;">
+  <h2>Quem é você?</h2>
+  <p>Selecione seu perfil para continuar</p>
+
+  <div style="display:flex; flex-direction:column; gap:15px; max-width:250px; margin:0 auto;">
+    <button onclick="setRole('instituicao')" style="padding:12px; font-size:18px; border-radius:8px;">🏛️ Sou Instituição</button>
+    <button onclick="setRole('populacao')" style="padding:12px; font-size:18px; border-radius:8px;">👥 Sou População</button>
+  </div>
+</section>
+
+<!-- HOME -->
+<section id="home" class="page">
+<h2>Bem‑vindo(a) à Saúde Digital 👋</h2>
+<p>Nosso objetivo é ajudar você a equilibrar o uso da tecnologia com a sua saúde mental e rotina.</p>
+<div class="cards">
+<div class="card">📅 Encontre eventos de bem‑estar na sua cidade</div>
+<div class="card">🧠 Avalie seu tempo de tela e hábitos digitais</div>
+<div class="card">💬 Converse com outras pessoas e compartilhe experiências</div>
+</div>
+</section>
+
+<!-- EVENTOS -->
+<section id="eventos" class="page">
+<h2>Eventos Presenciais</h2>
+<form id="formEvento">
+<input type="text" id="eventoNome" placeholder="Nome do evento" required>
+<input type="date" id="eventoData" required>
+<input type="text" id="eventoLocal" placeholder="Local" required>
+<button type="submit">Cadastrar Evento</button>
+</form>
+<ul id="listaEventos"></ul>
+</section>
+
+<!-- AVALIAÇÃO -->
+<section id="avaliacao" class="page">
+<h2>Avaliação do Bem‑estar Digital</h2>
+<p>Responda e descubra como está sua relação com a tecnologia.</p>
+<label>Horas por dia online:</label>
+<input type="number" id="horas" min="0" max="24">
+<label>Horas nas redes sociais:</label>
+<input type="number" id="redes" min="0" max="24">
+<label>Uso do celular antes de dormir?</label>
+<select id="sono">
+<option value="sim">Sim</option>
+<option value="nao">Não</option>
+</select>
+<button onclick="calcularUso()">Calcular Resultado</button>
+<p id="resultado"></p>
+</section>
+
+<!-- COMUNIDADE -->
+<section id="comunidade" class="page">
+<h2>Comunidade</h2>
+<input type="text" id="mensagem" placeholder="Digite sua mensagem">
+<button onclick="postarMensagem()">Enviar</button>
+<ul id="feed"></ul>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="page">
+<h2>Sobre o Projeto</h2>
+<p>A Saúde Digital é uma iniciativa para estimular o uso saudável da tecnologia, aumentar a vida social e emocional e reduzir a dependência digital.</p>
+<p>Funciona também offline — tecnologia acessível para todos.</p>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
